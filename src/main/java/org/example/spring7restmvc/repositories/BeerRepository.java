@@ -1,21 +1,12 @@
 package org.example.spring7restmvc.repositories;
 
-import org.example.spring7restmvc.model.BeerDto;
+import org.example.spring7restmvc.entities.Beer;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 
-import java.util.List;
 import java.util.UUID;
 
-public interface BeerRepository {
+@Repository
+public interface BeerRepository extends JpaRepository<Beer, UUID> {
 
-    BeerDto getBeerById(UUID id);
-
-    List<BeerDto> listBeers();
-
-    BeerDto save(BeerDto beerDto);
-
-    void updateBeerById(UUID beerId, BeerDto beerDto);
-
-    void deleteById(UUID beerId);
-
-    void updateBeerPatchById(UUID beerId, BeerDto beerDto);
 }

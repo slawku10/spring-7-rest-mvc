@@ -1,14 +1,11 @@
 package org.example.spring7restmvc.repositories;
 
-import org.example.spring7restmvc.model.CustomerDto;
+import org.example.spring7restmvc.entities.Customer;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 
-import java.util.List;
 import java.util.UUID;
 
-public interface CustomerRepository  {
-    List<CustomerDto> listCustomer();
-
-    CustomerDto getCustomerById(UUID customerId);
-
-    CustomerDto save(CustomerDto customerDto);
+@Repository
+public interface CustomerRepository extends JpaRepository<Customer, UUID>{
 }

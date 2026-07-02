@@ -3,6 +3,8 @@ package org.example.spring7restmvc.entities;
 import jakarta.persistence.*;
 import lombok.*;
 import org.example.spring7restmvc.model.BeerStyle;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 import org.hibernate.annotations.UuidGenerator;
 
 import java.math.BigDecimal;
@@ -29,7 +31,9 @@ public class Beer {
     private String upc;
     private Integer quantityOnHand;
     private BigDecimal price;
+    @CreationTimestamp
     private LocalDateTime createdDate;
+    @UpdateTimestamp
     private LocalDateTime updatedDate;
 
 }

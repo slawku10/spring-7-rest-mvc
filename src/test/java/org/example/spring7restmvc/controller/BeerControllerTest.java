@@ -1,9 +1,7 @@
 package org.example.spring7restmvc.controller;
 
-import org.example.spring7restmvc.repositories.BeerInMemoryRepository;
-import org.example.spring7restmvc.model.BeerDto;
+import org.example.spring7restmvc.repositories.BeerRepository;
 import org.example.spring7restmvc.services.BeerService;
-import org.example.spring7restmvc.services.BeerServiceImpl;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
@@ -30,20 +28,17 @@ class BeerControllerTest {
 
     @MockitoBean
     BeerService beerService;
-
-    BeerService beerServiceImpl = new BeerServiceImpl(new BeerInMemoryRepository());
+    @MockitoBean
+    BeerRepository beerRepository;
 
     @Test
     void getBeerById() throws Exception {
-        BeerDto beerDto = beerServiceImpl.listBeers()
-                                         .getFirst();
-        given(beerService.getBeerById(any(UUID.class))).willReturn(beerDto);
+        given(beerService.getBeerById(any(UUID.class))).willReturn(TestData.BEER_DTO_1);
 
-        mockMvc.perform(get("/api/v1/beer/" + beerDto.getId())
+        mockMvc.perform(get("/api/v1/beer/" + TestData.BEER_DTO_1.getId())
                                                           .accept(MediaType.APPLICATION_JSON))
                                                   .andExpect(status().isOk())
                                                   .andExpect(content().contentType(MediaType.APPLICATION_JSON))
-                                                  .andExpect(content().json(objectMapper.writeValueAsString(beerDto)));
-
+                                                  .andExpect(content().json(objectMapper.writeValueAsString(TestData.BEER_DTO_1)));
     }
 }

@@ -9,6 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
+import java.net.URI;
 import java.util.List;
 import java.util.UUID;
 
@@ -16,8 +17,9 @@ import java.util.UUID;
 @Controller
 @AllArgsConstructor
 @RestController
-@RequestMapping("/api/v1/beer")
+@RequestMapping(BeerController.API_V_1_BEER)
 public class BeerController {
+    public static final String API_V_1_BEER = "/api/v1/beer";
     private final BeerService beerService;
 
     @PatchMapping("/{beerId}")
@@ -25,11 +27,10 @@ public class BeerController {
 
         beerService.updateBeerPatchById(beerId, beerDto);
 
-        ResponseEntity responseEntity = new ResponseEntity(HttpStatus.NO_CONTENT);
-        return responseEntity;
+        return ResponseEntity.noContent().build();
     }
 
-    @DeleteMapping("{beerId}")
+    @DeleteMapping("/{beerId}")
     public ResponseEntity deleteById(@PathVariable("beerId") UUID beerId) {
         beerService.deleteById(beerId);
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
@@ -40,14 +41,14 @@ public class BeerController {
 
         beerService.updateBeerByID(beerId, beerDto);
 
-        return new ResponseEntity(HttpStatus.NO_CONTENT);
+        return ResponseEntity.noContent().build();
     }
 
     @PostMapping
     ResponseEntity<BeerDto> saveBeer(@RequestBody BeerDto beerDto) {
-        BeerDto beerDtoSaved = beerService.save(beerDto);
+        BeerDto saved = beerService.save(beerDto);
 
-        return new ResponseEntity<>(HttpStatus.CREATED);
+        return ResponseEntity.created(URI.create(API_V_1_BEER + "/" + saved.getId())).build();
     }
 
     @GetMapping()
